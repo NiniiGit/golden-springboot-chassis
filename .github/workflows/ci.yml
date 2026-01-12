@@ -12,7 +12,7 @@ permissions:
 jobs:
   build:
     name: Build & Test
-    uses: NiniiGit/medica-gha-modules/.github/workflows/java-maven-ci.yml@main
+    uses: NiniiGit/my-gha-modules/.github/workflows/java-maven-ci.yml@main
     with:
       java_version: "17"
       maven_args: "-B -ntp clean test jacoco:report"
@@ -20,13 +20,13 @@ jobs:
   security:
     name: Security Scan
     needs: build
-    uses: NiniiGit/medica-gha-modules/.github/workflows/security-scan.yml@main
+    uses: NiniiGit/my-gha-modules/.github/workflows/security-scan.yml@main
 
   # Uncomment when SonarQube is ready
   # sonar:
   #   name: Code Quality
   #   needs: build
-  #   uses: NiniiGit/medica-gha-modules/.github/workflows/sonar-scan.yml@main
+  #   uses: NiniiGit/my-gha-modules/.github/workflows/sonar-scan.yml@main
   #   with:
   #     sonar_project_key: "golden-springboot-chassis"
   #     sonar_host_url: ${{ secrets.SONAR_HOST_URL }}
