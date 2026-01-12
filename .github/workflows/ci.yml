@@ -1,0 +1,71 @@
+name: CI/CD Pipeline
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+  pull-requests: write  # For PR comments
+
+jobs:
+  build:
+    name: Build & Test
+    uses: NiniiGit/medica-gha-modules/.github/workflows/java-maven-ci.yml@main
+    with:
+      java_version: "17"
+      maven_args: "-B -ntp clean test jacoco:report"
+
+  security:
+    name: Security Scan
+    needs: build
+    uses: NiniiGit/medica-gha-modules/.github/workflows/security-scan.yml@main
+
+  # Uncomment when SonarQube is ready
+  # sonar:
+  #   name: Code Quality
+  #   needs: build
+  #   uses: NiniiGit/medica-gha-modules/.github/workflows/sonar-scan.yml@main
+  #   with:
+  #     sonar_project_key: "golden-springboot-chassis"
+  #     sonar_host_url: ${{ secrets.SONAR_HOST_URL }}
+  #   secrets:
+  #     sonar_token: ${{ secrets.SONAR_TOKEN }}
+
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: |
+          docker build -t golden-springboot-chassis:${{ github.sha }} .
+          docker tag golden-springboot-chassis:${{ github.sha }} golden-springboot-chassis:latest
+
+      - name: Test Docker Image
+        run: |
+          docker run -d -p 8080:8080 --name test-container golden-springboot-chassis:latest
+          sleep 10
+          curl -f http://localhost:8080/actuator/health || exit 1
+          docker stop test-container
+
+  summary:
+    name: Pipeline Summary
+    runs-on: ubuntu-latest
+    needs: [build, security, docker-build]
+    if: always()
+
+    steps:
+      - name: Generate Summary
+        run: |
+          echo "## Pipeline Results 🚀" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Job | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Build | ${{ needs.build.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Security | ${{ needs.security.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Docker | ${{ needs.docker-build.result }} |" >> $GITHUB_STEP_SUMMARY
