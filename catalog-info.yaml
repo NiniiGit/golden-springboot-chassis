@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: golden-springboot-chassis
+  description: Golden Spring Boot chassis with CI/CD defaults, actuator, tests, and docker build
+  annotations:
+    github.com/project-slug: NiniiGit/golden-springboot-chassis
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform-team
