@@ -23,10 +23,18 @@ jobs:
         run: pip install pyyaml
 
       # Pin to tag instead of main (important)
-      - name: Download scorecard spec + evaluator (pinned)
+      - name: Checkout platform standards (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: NiniiGit/platform-standards
+          ref: v0.1.1
+          path: platform-standards
+          token: ${{ secrets.PLATFORM_STANDARDS_PAT }}
+
+      - name: Copy scorecard spec + evaluator
         run: |
-          curl -fsSL -o scorecard.yaml https://raw.githubusercontent.com/NiniiGit/platform-standards/v0.1.0/standards/scorecard.yaml
-          curl -fsSL -o scorecard_eval.py https://raw.githubusercontent.com/NiniiGit/platform-standards/v0.1.0/scripts/scorecard_eval.py
+          cp platform-standards/standards/scorecard.yaml scorecard.yaml
+          cp platform-standards/scripts/scorecard_eval.py scorecard_eval.py
           chmod +x scorecard_eval.py
 
       - name: Evaluate (informational)
