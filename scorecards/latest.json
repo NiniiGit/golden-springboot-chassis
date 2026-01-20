@@ -1,0 +1,98 @@
+{
+  "scorecard": {
+    "name": "service-readiness-v0",
+    "version": "0.1.1"
+  },
+  "repo": "/home/runner/work/golden-springboot-chassis/golden-springboot-chassis",
+  "summary": {
+    "total_passed": 10,
+    "total": 10,
+    "percent": 100.0,
+    "required_passed": 7,
+    "required_total": 7,
+    "required_percent": 100.0,
+    "compliant": true
+  },
+  "results": [
+    {
+      "id": "ci_pr_trigger",
+      "title": "CI runs on PR",
+      "category": "cicd",
+      "severity": "required",
+      "passed": true,
+      "remediation": "Add 'on: pull_request' to your GitHub Actions workflow"
+    },
+    {
+      "id": "tests_execute",
+      "title": "Tests executed in CI",
+      "category": "cicd",
+      "severity": "required",
+      "passed": true,
+      "remediation": "Ensure CI runs mvn test (or equivalent) or uses the reusable java-maven-ci workflow"
+    },
+    {
+      "id": "artifacts_uploaded",
+      "title": "Build artifacts uploaded",
+      "category": "cicd",
+      "severity": "recommended",
+      "passed": true,
+      "remediation": "Upload test reports/coverage artifacts using actions/upload-artifact@v4 or use the reusable java-maven-ci workflow"
+    },
+    {
+      "id": "security_scan_present",
+      "title": "Security scan job present",
+      "category": "security",
+      "severity": "required",
+      "passed": true,
+      "remediation": "Add a security scan job (placeholder ok in v0.1, real tool later)"
+    },
+    {
+      "id": "dependency_scan_present",
+      "title": "Dependency scan present",
+      "category": "security",
+      "severity": "recommended",
+      "passed": true,
+      "remediation": "Add dependency vulnerability scanning (SCA). Basic step is fine initially."
+    },
+    {
+      "id": "jacoco_configured",
+      "title": "JaCoCo coverage configured",
+      "category": "quality",
+      "severity": "required",
+      "passed": true,
+      "remediation": "Add JaCoCo Maven plugin to pom.xml and generate report in CI"
+    },
+    {
+      "id": "sonar_present",
+      "title": "Sonar scan step present",
+      "category": "quality",
+      "severity": "recommended",
+      "passed": true,
+      "remediation": "Add SonarQube scan step (can be non-blocking until tokens/host are ready)"
+    },
+    {
+      "id": "catalog_info_exists",
+      "title": "Backstage catalog-info.yaml exists",
+      "category": "metadata",
+      "severity": "required",
+      "passed": true,
+      "remediation": "Create catalog-info.yaml in repository root"
+    },
+    {
+      "id": "owner_defined",
+      "title": "Owner defined (catalog OR CODEOWNERS)",
+      "category": "metadata",
+      "severity": "required",
+      "passed": true,
+      "remediation": "Add spec.owner in catalog-info.yaml OR create a CODEOWNERS file"
+    },
+    {
+      "id": "actuator_probes",
+      "title": "Actuator enabled with health probes",
+      "category": "observability",
+      "severity": "required",
+      "passed": true,
+      "remediation": "Add spring-boot-starter-actuator and enable management.endpoint.health.probes"
+    }
+  ]
+}

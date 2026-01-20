@@ -1,0 +1,20 @@
+
+Scorecard: service-readiness-v0 (0.1.1)
+========================================================================
+✅ [REQUIRED   ] CI runs on PR
+✅ [REQUIRED   ] Tests executed in CI
+✅ [RECOMMENDED] Build artifacts uploaded
+✅ [REQUIRED   ] Security scan job present
+✅ [RECOMMENDED] Dependency scan present
+✅ [REQUIRED   ] JaCoCo coverage configured
+✅ [RECOMMENDED] Sonar scan step present
+✅ [REQUIRED   ] Backstage catalog-info.yaml exists
+✅ [REQUIRED   ] Owner defined (catalog OR CODEOWNERS)
+✅ [REQUIRED   ] Actuator enabled with health probes
+
+========================================================================
+Total:    10/10 (100%)
+Required: 7/7 (100%)
+Compliance: ✅ PASS
+Maturity:   ⭐ EXEMPLARY
+JSON written to: /home/runner/work/golden-springboot-chassis/golden-springboot-chassis/scorecard-result.json
