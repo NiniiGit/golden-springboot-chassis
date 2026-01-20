@@ -6,13 +6,15 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   scorecard:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -57,3 +59,34 @@ jobs:
           path: |
             scorecard-result.json
             scorecard-output.txt
+
+      - name: Write scorecard result into repo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p scorecards
+          cp scorecard-result.json scorecards/latest.json
+          cp scorecard-output.txt scorecards/latest.txt
+
+      - name: Commit and push scorecard result
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          # Avoid infinite loop if this workflow made the last commit
+          if git log -1 --pretty=%B | grep -q "\[scorecard\]"; then
+            echo "Last commit was made by scorecard. Skipping."
+            exit 0
+          fi
+
+          git status --porcelain
+
+          # Commit only if file actually changed
+          if git diff --quiet -- scorecards/latest.json scorecards/latest.txt; then
+            echo "No scorecard changes. Skipping commit."
+            exit 0
+          fi
+
+          git config user.name "scorecard-bot"
+          git config user.email "scorecard-bot@users.noreply.github.com"
+
+          git add scorecards/latest.json scorecards/latest.txt
+          git commit -m "[scorecard] update latest scorecard results"
+          git push
