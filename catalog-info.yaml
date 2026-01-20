@@ -5,6 +5,8 @@ metadata:
   description: Golden Spring Boot chassis with CI/CD defaults, actuator, tests, and docker build
   annotations:
     github.com/project-slug: NiniiGit/golden-springboot-chassis
+    platform.niniigit.io/scorecard-version: v0.1.1
+    platform.niniigit.io/scorecard-path: scorecards/latest.json
 spec:
   type: service
   lifecycle: experimental
