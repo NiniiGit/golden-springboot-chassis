@@ -39,10 +39,21 @@ jobs:
 
       - name: Evaluate (informational)
         run: |
-          ./scorecard_eval.py . --scorecard scorecard.yaml --mode informational --json-out scorecard-result.json
+          ./scorecard_eval.py . --scorecard scorecard.yaml --mode informational --json-out scorecard-result.json | tee scorecard-output.txt
+
+      - name: Scorecard Summary
+        if: always()
+        run: |
+          echo "## Scorecard Results" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          cat scorecard-output.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload scorecard result
         uses: actions/upload-artifact@v4
         with:
           name: scorecard-result
-          path: scorecard-result.json
+          path: |
+            scorecard-result.json
+            scorecard-output.txt
